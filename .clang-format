@@ -742,10 +742,12 @@ ForEachMacros:
   - 'ynl_attr_for_each_payload'
   - 'zorro_for_each_dev'
 
-IncludeBlocks: Preserve
+IncludeBlocks: Regroup
 IncludeCategories:
+  - Regex: '^<.*>'
+    Priority: 4
   - Regex: '.*'
-    Priority: 1
+    Priority: 3
 IncludeIsMainRegex: '(Test)?$'
 IndentCaseLabels: false
 IndentGotoLabels: false
@@ -775,7 +777,7 @@ PenaltyReturnTypeOnItsOwnLine: 60
 
 PointerAlignment: Right
 ReflowComments: false
-SortIncludes: false
+SortIncludes: CaseSensitive
 SortUsingDeclarations: false
 SpaceAfterCStyleCast: false
 SpaceAfterTemplateKeyword: true

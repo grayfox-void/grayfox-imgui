@@ -1,0 +1,5 @@
+# Ignore all by default
+*
+
+# Exceptions
+!.gitignore

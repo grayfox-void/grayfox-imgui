@@ -1,0 +1,4 @@
+#ifndef __GF_IMGUI_UI_THEME_H_INCLUDED__
+#define __GF_IMGUI_UI_THEME_H_INCLUDED__
+
+#endif // __GF_IMGUI_UI_THEME_H_INCLUDED__
