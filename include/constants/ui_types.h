@@ -5,6 +5,16 @@
 
 #include <stdint.h>
 
+#if UINTPTR_MAX == UINT64_MAX
+typedef uint64_t gf_id;
+#define GF_FNV_OFFSET_BASIS 14695981039346656037ULL
+#define GF_FNV_PRIME 1099511628211ULL
+#else
+typedef uint32_t gf_id;
+#define GF_FNV_OFFSET_BASIS 2166136261U
+#define GF_FNV_PRIME 16777619U
+#endif
+
 enum {
 	UI_RECT_MENUBAR,
 	UI_RECT_MENU,
