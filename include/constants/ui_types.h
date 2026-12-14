@@ -193,7 +193,7 @@ struct ui_layout {
 };
 
 struct ui_cache {
-	uint32_t id;
+	gf_id id;
 
 	union {
 		struct {
