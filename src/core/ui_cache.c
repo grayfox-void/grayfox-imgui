@@ -38,3 +38,20 @@ struct ui_slot *_gf_get_state(struct ui_slot *table, gf_id id,
 	*oldest = (struct ui_slot){ .id = id, .last_frame = current_frame };
 	return oldest;
 }
+
+struct ui_slot *_gf_find_state(struct ui_slot *table, gf_id id)
+{
+	assert(table != NULL);
+
+	uint32_t mask = GF_STATE_CAP - 1;
+	uint32_t idx = (uint32_t)(id & mask);
+
+	for (uint32_t i = 0; i < GF_STATE_CAP; i++) {
+		struct ui_slot *slot = &table[(idx + i) & mask];
+
+		if (slot->id == id)
+			return slot;
+	}
+
+	return NULL;
+}
