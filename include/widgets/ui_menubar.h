@@ -5,6 +5,7 @@
 #include "constants/ui_constants.h"
 #include "constants/ui_types.h"
 #include "core/ui_base.h"
+#include "core/ui_cache.h"
 #include "layout/ui_layout.h"
 
 #include <stdint.h>
@@ -41,13 +42,7 @@ gf_menubar_begin(struct ui_context *ctx, float height)
 static inline __attribute__((always_inline)) void
 gf_menubar_id_begin(struct ui_context *ctx, float height, const char *id)
 {
-	gf_id _id = gf_hash_str(id);
-	struct ui_widget_status _ws = ctx->widget_stat;
-	int _rcnt = _ws.reg_cnt++;
-
-	struct ui_cache _cache = _ws.cache[_rcnt];
-	_cache.id = _id;
-
+	_gf_id_push(ctx, id);
 	_gf_menubar_begin(ctx, height, 0);
 }
 
@@ -55,6 +50,14 @@ static inline void gf_menubar_end(struct ui_context *ctx)
 {
 	struct ui_layout *layout = &ctx->layout;
 
+	gf_layout_pop(layout);
+}
+
+static inline void gf_menubar_id_end(struct ui_context *ctx)
+{
+	struct ui_layout *layout = &ctx->layout;
+
+	_gf_id_pop(ctx);
 	gf_layout_pop(layout);
 }
 

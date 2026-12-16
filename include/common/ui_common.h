@@ -57,16 +57,6 @@ _gf_draw_rect_h(struct ui_vertex *ui, struct ui_layout *restrict layout,
 // [4] INLINE FUNCTIONS - COMMON
 // ============================================================================
 
-static inline __attribute__((always_inline)) gf_id gf_hash_str(const char *str)
-{
-	gf_id hash = GF_FNV_OFFSET_BASIS;
-	while (*str) {
-		hash ^= (uint8_t)(*str++);
-		hash *= GF_FNV_PRIME;
-	}
-	return hash;
-}
-
 static inline __attribute__((always_inline)) void
 gf_increase_z_idx(struct ui_layout *layout)
 {

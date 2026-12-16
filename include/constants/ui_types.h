@@ -5,16 +5,6 @@
 
 #include <stdint.h>
 
-#if UINTPTR_MAX == UINT64_MAX
-typedef uint64_t gf_id;
-#define GF_FNV_OFFSET_BASIS 14695981039346656037ULL
-#define GF_FNV_PRIME 1099511628211ULL
-#else
-typedef uint32_t gf_id;
-#define GF_FNV_OFFSET_BASIS 2166136261U
-#define GF_FNV_PRIME 16777619U
-#endif
-
 enum {
 	UI_RECT_MENUBAR,
 	UI_RECT_MENU,
@@ -43,6 +33,12 @@ enum {
 };
 
 typedef uint8_t ui_font_style;
+
+#if UINTPTR_MAX == UINT64_MAX
+typedef uint64_t gf_id;
+#else
+typedef uint32_t gf_id;
+#endif
 
 #define ATLAS_GLYPH_COUNT \
 	((GLYPH_BANK_SIZE * UI_FONT_STYLE_COUNT) + MAX_UI_ICONS)
@@ -192,8 +188,9 @@ struct ui_layout {
 	struct ui_style_context style_ctx[MAX_LAYOUT_CTX];
 };
 
-struct ui_cache {
+struct ui_slot {
 	gf_id id;
+	uint32_t last_frame;
 
 	union {
 		struct {
@@ -217,20 +214,9 @@ struct ui_cache {
 	uint8_t _unused[3];
 };
 
-struct ui_widget_status {
+struct ui_cache {
 	int reg_cnt;
-	struct ui_cache cache[MAX_WIDGETS];
-};
-
-#define MAX_UI_WINDOW 64
-
-struct ui_window_geometry {
-	float x, y, w, h;
-};
-
-struct ui_window_status {
-	int window_cnt;
-	struct ui_window_geometry windows[MAX_UI_WINDOW];
+	struct ui_slot table[MAX_WIDGETS];
 };
 
 struct ui_frame {
@@ -252,8 +238,7 @@ struct ui_context {
 	struct ui_atlas atlas;
 	struct ui_frame frame;
 	struct ui_event event;
-	struct ui_widget_status widget_stat;
-	struct ui_window_status window_stat;
+	struct ui_cache cache;
 };
 
 #endif // __GF_IMGUI_UI_TYPES_INCLUDED_H__
