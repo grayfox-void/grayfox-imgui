@@ -157,6 +157,7 @@ __attribute__((const)) uint32_t
 gf_rect_color(const struct ui_theme *restrict theme, int ui_rect_id)
 {
 	assert(theme != NULL);
+	assert(ui_rect_id < UI_RECT_COUNT);
 
 	return theme->style[ui_rect_id].bg_color;
 }

@@ -1,6 +1,7 @@
 #include "gui/ui_main.h"
 
 #include "constants/ui_constants.h"
+#include "constants/ui_types.h"
 
 #include <string.h>
 

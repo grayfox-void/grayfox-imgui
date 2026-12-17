@@ -1,6 +1,7 @@
 #ifndef __GF_IMGUI_UI_TYPES_INCLUDED_H__
 #define __GF_IMGUI_UI_TYPES_INCLUDED_H__
 
+#include "constants/ui_constants.h"
 #include "core/ui_base.h"
 
 #include <stdint.h>
@@ -191,32 +192,18 @@ struct ui_layout {
 struct ui_slot {
 	gf_id id;
 	uint32_t last_frame;
+	uint32_t flags;
 
-	union {
-		struct {
-			float n1, n2;
-		} f;
-
-		struct {
-			int n1, n2;
-		} i;
-
-		struct {
-			float x, y;
-		} scroll;
-
-		struct {
-			float w, h;
-		} dropdown;
-	};
+	float bounds_x, bounds_y;
+	float bounds_w, bounds_h;
+	float scroll_x, scroll_y;
 
 	uint8_t type;
-	uint8_t _unused[3];
 };
 
 struct ui_cache {
 	int reg_cnt;
-	struct ui_slot table[MAX_WIDGETS];
+	struct ui_slot table[GF_MAX_CACHE_SLOT];
 };
 
 struct ui_frame {
@@ -238,7 +225,7 @@ struct ui_context {
 	struct ui_atlas atlas;
 	struct ui_frame frame;
 	struct ui_event event;
-	struct ui_cache cache;
+	struct ui_slot table[GF_MAX_CACHE_SLOT];
 };
 
 #endif // __GF_IMGUI_UI_TYPES_INCLUDED_H__

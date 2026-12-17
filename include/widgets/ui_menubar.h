@@ -42,7 +42,10 @@ gf_menubar_begin(struct ui_context *ctx, float height)
 static inline __attribute__((always_inline)) void
 gf_menubar_id_begin(struct ui_context *ctx, float height, const char *id)
 {
-	_gf_id_push(ctx, id);
+	struct ui_slot *table = ctx->table;
+	struct ui_slot *slot = _gf_get_state(table, id, );
+	if (__builtin_expect(!(slot->flags == GF_INITIAL_STATE), 0)) {
+	}
 	_gf_menubar_begin(ctx, height, 0);
 }
 
