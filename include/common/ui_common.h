@@ -24,7 +24,7 @@
 // [3] INLINE FUNCTION PROTOTYPES
 // ============================================================================
 
-#if defined(__x86_64__) || defined(_M_X64) || defined(__aarch64__)
+#if UINTPTR_MAX == UINT64_MAX
 
 static inline __attribute__((always_inline))
 __attribute__((nonnull(1, 2, 3))) struct ui_rect
@@ -199,7 +199,7 @@ static inline void _gf_scroll(struct ui_vertex *ui, struct ui_layout *layout,
 // [5] INLINE FUNCTIOS - ARCH DEPENDENT (64bits - 32bits)
 // ============================================================================
 
-#if defined(__x86_64__) || defined(_M_X64) || defined(__aarch64__)
+#if UINTPTR_MAX == UINT64_MAX
 
 static inline __attribute__((always_inline))
 __attribute__((nonnull(1))) struct ui_rect
