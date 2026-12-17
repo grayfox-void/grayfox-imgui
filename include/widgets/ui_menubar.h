@@ -39,12 +39,19 @@ gf_menubar_begin(struct ui_context *ctx, float height)
 }
 
 static inline __attribute__((always_inline)) void
-gf_menubar_id_begin(struct ui_context *ctx, float height, uint32_t id)
+gf_menubar_id_begin(struct ui_context *ctx, float height, const char *id)
 {
-	_gf_menubar_begin(ctx, height, id);
+	_gf_menubar_begin(ctx, height, 0);
 }
 
 static inline void gf_menubar_end(struct ui_context *ctx)
+{
+	struct ui_layout *layout = &ctx->layout;
+
+	gf_layout_pop(layout);
+}
+
+static inline void gf_menubar_id_end(struct ui_context *ctx)
 {
 	struct ui_layout *layout = &ctx->layout;
 

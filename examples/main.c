@@ -321,8 +321,7 @@ int main(int argc, char *argv[])
 		gf_ui_begin(&ctx, viewport_w, viewport_h);
 		{
 			if (menubar_visible) {
-				gf_menubar_id_begin(&ctx, 24.0f,
-						    GF_ID("menubar"));
+				gf_menubar_id_begin(&ctx, 24.0f, "menubar");
 				{
 					gf_menu_begin(&ctx);
 					{
@@ -530,7 +529,7 @@ int main(int argc, char *argv[])
 					gf_menu_end(&ctx);
 				}
 			}
-			gf_menubar_end(&ctx);
+			gf_menubar_id_end(&ctx);
 
 			gf_toolbar_id_begin(&ctx, UI_TOOLBAR_HEIGHT,
 					    GF_ID("toolbar"));

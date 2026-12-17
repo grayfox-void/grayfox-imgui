@@ -39,7 +39,7 @@ struct ui_pos {
 
 #define GF_COLOR_MASK(base, action, mask) (base ^ ((base ^ action) & mask))
 
-#if defined(__x86_64__) || defined(_M_X64) || defined(__aarch64__)
+#if UINTPTR_MAX == UINT64_MAX
 
 #define GF_ASSIGN(out, func, ...) out = func(__VA_ARGS__)
 #define GF_ASSIGN_PTR(out_ptr, func, ...) *out_ptr = func(__VA_ARGS__)

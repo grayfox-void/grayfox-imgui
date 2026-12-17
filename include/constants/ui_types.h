@@ -1,6 +1,7 @@
 #ifndef __GF_IMGUI_UI_TYPES_INCLUDED_H__
 #define __GF_IMGUI_UI_TYPES_INCLUDED_H__
 
+#include "constants/ui_constants.h"
 #include "core/ui_base.h"
 
 #include <stdint.h>
@@ -33,6 +34,12 @@ enum {
 };
 
 typedef uint8_t ui_font_style;
+
+#if UINTPTR_MAX == UINT64_MAX
+typedef uint64_t gf_id;
+#else
+typedef uint32_t gf_id;
+#endif
 
 #define ATLAS_GLYPH_COUNT \
 	((GLYPH_BANK_SIZE * UI_FONT_STYLE_COUNT) + MAX_UI_ICONS)
@@ -117,6 +124,10 @@ struct ui_atlas {
 
 struct ui_event {
 	int type;
+	gf_id click;
+	gf_id hover;
+	gf_id press;
+	gf_id drag;
 };
 
 struct ui_input {
@@ -182,45 +193,21 @@ struct ui_layout {
 	struct ui_style_context style_ctx[MAX_LAYOUT_CTX];
 };
 
-struct ui_cache {
-	uint32_t id;
+struct ui_slot {
+	gf_id id;
+	uint32_t last_frame;
+	uint32_t flags;
 
-	union {
-		struct {
-			float n1, n2;
-		} f;
-
-		struct {
-			int n1, n2;
-		} i;
-
-		struct {
-			float x, y;
-		} scroll;
-
-		struct {
-			float w, h;
-		} dropdown;
-	};
+	float bounds_x, bounds_y;
+	float bounds_w, bounds_h;
+	float scroll_x, scroll_y;
 
 	uint8_t type;
-	uint8_t _unused[3];
 };
 
-struct ui_widget_status {
+struct ui_cache {
 	int reg_cnt;
-	struct ui_cache cache[MAX_WIDGETS];
-};
-
-#define MAX_UI_WINDOW 64
-
-struct ui_window_geometry {
-	float x, y, w, h;
-};
-
-struct ui_window_status {
-	int window_cnt;
-	struct ui_window_geometry windows[MAX_UI_WINDOW];
+	struct ui_slot table[GF_MAX_CACHE_SLOT];
 };
 
 struct ui_frame {
@@ -242,8 +229,7 @@ struct ui_context {
 	struct ui_atlas atlas;
 	struct ui_frame frame;
 	struct ui_event event;
-	struct ui_widget_status widget_stat;
-	struct ui_window_status window_stat;
+	struct ui_slot table[GF_MAX_CACHE_SLOT];
 };
 
 #endif // __GF_IMGUI_UI_TYPES_INCLUDED_H__
