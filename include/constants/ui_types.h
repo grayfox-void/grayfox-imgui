@@ -124,6 +124,10 @@ struct ui_atlas {
 
 struct ui_event {
 	int type;
+	gf_id click;
+	gf_id hover;
+	gf_id press;
+	gf_id drag;
 };
 
 struct ui_input {
