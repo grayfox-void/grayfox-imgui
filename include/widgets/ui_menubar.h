@@ -5,7 +5,6 @@
 #include "constants/ui_constants.h"
 #include "constants/ui_types.h"
 #include "core/ui_base.h"
-#include "core/ui_cache.h"
 #include "layout/ui_layout.h"
 
 #include <stdint.h>
@@ -42,10 +41,6 @@ gf_menubar_begin(struct ui_context *ctx, float height)
 static inline __attribute__((always_inline)) void
 gf_menubar_id_begin(struct ui_context *ctx, float height, const char *id)
 {
-	struct ui_slot *table = ctx->table;
-	struct ui_slot *slot = _gf_get_state(table, id, );
-	if (__builtin_expect(!(slot->flags == GF_INITIAL_STATE), 0)) {
-	}
 	_gf_menubar_begin(ctx, height, 0);
 }
 
@@ -60,7 +55,6 @@ static inline void gf_menubar_id_end(struct ui_context *ctx)
 {
 	struct ui_layout *layout = &ctx->layout;
 
-	_gf_id_pop(ctx);
 	gf_layout_pop(layout);
 }
 
