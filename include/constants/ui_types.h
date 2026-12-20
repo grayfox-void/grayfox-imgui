@@ -210,6 +210,15 @@ struct ui_cache {
 	struct ui_slot table[GF_MAX_CACHE_SLOT];
 };
 
+struct ui_status {
+	uint32_t stack_id[64];
+	uint32_t stack_top;
+
+	uint32_t active_id;
+	uint32_t hover_id;
+	uint32_t focus_id;
+};
+
 struct ui_frame {
 	uint64_t frequency;
 	uint64_t ticks_per_frame;
@@ -229,6 +238,7 @@ struct ui_context {
 	struct ui_atlas atlas;
 	struct ui_frame frame;
 	struct ui_event event;
+	struct ui_status status;
 	struct ui_slot table[GF_MAX_CACHE_SLOT];
 };
 
