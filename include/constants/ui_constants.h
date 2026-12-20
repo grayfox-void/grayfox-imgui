@@ -13,6 +13,7 @@
 #define GF_STATE_CAP 512
 #endif
 
+#define GF_MAX_STACK_ID 64
 #define GF_MAX_CACHE_SLOT 1024
 
 #define MAX_UI_WINDOW 64

@@ -211,7 +211,7 @@ struct ui_cache {
 };
 
 struct ui_status {
-	uint32_t stack_id[64];
+	uint32_t stack_id[GF_MAX_STACK_ID];
 	uint32_t stack_top;
 
 	uint32_t active_id;

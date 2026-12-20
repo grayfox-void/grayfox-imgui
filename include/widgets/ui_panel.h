@@ -130,7 +130,7 @@ static inline void _gf_border_resize_v(struct ui_context *ctx,
 }
 
 static inline __attribute__((always_inline)) void
-gf_panel_v_begin(struct ui_context *ctx, float width)
+gf_panel_v_begin(struct ui_context *ctx, const char *id, float width)
 {
 	struct ui_rect rect = { 0 };
 
@@ -149,7 +149,7 @@ static inline void gf_panel_v_end(struct ui_context *ctx)
 }
 
 static inline __attribute__((always_inline)) void
-gf_panel_h_begin(struct ui_context *ctx, float height)
+gf_panel_h_begin(struct ui_context *ctx, const char *id, float height)
 {
 	struct ui_rect rect = { 0 };
 

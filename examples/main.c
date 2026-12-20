@@ -517,6 +517,17 @@ int main(int argc, char *argv[])
 									    &ctx,
 									    0,
 									    0,
+									    "Help",
+									    "F1")) {
+								}
+
+								gf_menuitem_separator(
+									&ctx);
+
+								if (gf_menuitem_action(
+									    &ctx,
+									    0,
+									    0,
 									    "About",
 									    "")) {
 									menuitem_about_visible =
@@ -546,40 +557,45 @@ int main(int argc, char *argv[])
 			}
 			gf_toolbar_end(&ctx);
 
-			gf_panel_v_begin(&ctx, 600.0f);
+			gf_panel_v_begin(&ctx, "leftvpanel", 600.0f);
 			{
-				gf_panel_h_begin(&ctx, 500.0f);
+				gf_panel_h_begin(&ctx, "tilesetpanel", 500.0f);
 				{
-					gf_grid_interactive(&ctx, 16, 16, 16);
+					gf_grid_interactive(&ctx, "tileset", 16,
+							    16, 16);
 				}
 				gf_panel_h_end(&ctx);
 
-				gf_panel_h_begin(&ctx, 400.0f);
+				gf_panel_h_begin(&ctx, "layerspanel", 400.0f);
 				{
 				}
 				gf_panel_h_end(&ctx);
 			}
 			gf_panel_v_end(&ctx);
 
-			gf_panel_v_begin(&ctx, 800.0f);
+			gf_panel_v_begin(&ctx, "centervpanel", 800.0f);
 			{
-				gf_panel_h_begin(&ctx, 600.0f);
+				gf_panel_h_begin(&ctx, "tilemappanel", 600.0f);
 				{
-					gf_grid_interactive(&ctx, 100, 100, 32);
+					gf_grid_interactive(&ctx, "tilemap",
+							    100, 100, 32);
 				}
 				gf_panel_h_end(&ctx);
 			}
 			gf_panel_v_end(&ctx);
 
 			if (menuitem_new_visible) {
+				menu_file_visible = 0;
 				create_new_document(&ctx);
 			}
 
 			if (menuitem_open_visible) {
+				menu_file_visible = 0;
 				open_document(&ctx);
 			}
 
 			if (menuitem_about_visible) {
+				menu_about_visible = 0;
 				about(&ctx);
 			}
 		}

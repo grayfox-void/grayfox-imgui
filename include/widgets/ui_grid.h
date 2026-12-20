@@ -112,7 +112,8 @@ static inline struct ui_pos _gf_grid_press(struct ui_pos mpos, uint32_t m_ev,
 }
 
 static inline struct ui_pos gf_grid_interactive(struct ui_context *ctx,
-						int rows, int cols, float size)
+						const char *id, int rows,
+						int cols, float size)
 {
 	struct ui_vertex *ui = &ctx->ui;
 	struct ui_layout *layout = &ctx->layout;
