@@ -7,6 +7,31 @@
 #include "layout/ui_layout.h"
 #include "widgets/ui_dropdown.h"
 
+static inline void gf_menu_begin2(struct ui_context *ctx, const char *label)
+{
+	struct ui_layout *layout = &ctx->layout;
+	struct ui_atlas *atlas = &ctx->atlas;
+
+	struct ui_layout_context *parent = _gf_parent_ctx(layout);
+	float text_w = gf_get_text_width(atlas, label);
+	float item_w = text_w + PAD_MENU_H * 2.0f;
+	struct ui_rect rect = { .x = parent->cursor.x,
+				.y = parent->cursor.y,
+				.w = item_w,
+				.h = parent->bounds_h };
+
+	float text_x = PAD_MENU_H;
+	// TODO fix hardcoded value for glyph height
+	float text_y = parent->cursor.y + (rect.h * 0.75f);
+
+	// gf_rect_limits(theme, layout, UI_RECT_MENU, &rect);
+	ui_text(ctx, label, UI_FONT_STYLE_REGULAR, text_x, text_y, 0xFFFFFFFF);
+
+	gf_layout_push(layout, rect, UI_DIRECTION_HORIZONTAL);
+
+	printf("Creating menu in z index: %d\n", layout->z_index);
+}
+
 static inline void gf_menu_begin(struct ui_context *ctx)
 {
 	struct ui_vertex *ui = &ctx->ui;

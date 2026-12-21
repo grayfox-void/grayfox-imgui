@@ -143,7 +143,7 @@ static inline struct ui_pos gf_grid_interactive(struct ui_context *ctx,
 static inline void gf_grid_drag(struct ui_context *ctx, int rows, int cols,
 				float size)
 {
-	gf_grid_interactive(ctx, rows, cols, size);
+	gf_grid_interactive(ctx, "", rows, cols, size);
 }
 
 #endif // __GF_IMGUI_UI_GRID_INCLUDED_H__

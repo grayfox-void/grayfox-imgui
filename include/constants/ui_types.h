@@ -202,7 +202,7 @@ struct ui_slot {
 	float bounds_w, bounds_h;
 	float scroll_x, scroll_y;
 
-	uint8_t type;
+	float raw[6];
 };
 
 struct ui_cache {
@@ -221,6 +221,7 @@ struct ui_status {
 
 struct ui_frame {
 	uint64_t frequency;
+	uint64_t current_frame;
 	uint64_t ticks_per_frame;
 	uint64_t begin_frame_time;
 	uint64_t prev_frame_time;

@@ -31,9 +31,11 @@ static inline void gf_frame_end(struct ui_context *ctx)
 		uint64_t ticks_left = frame->ticks_per_frame - curr_ticks;
 		uint64_t delay = (ticks_left * 1000) / frame->frequency;
 
-		// if (delay > 0)
-		// SDL_Delay((uint32_t)delay);
+		if (delay > 0)
+			SDL_Delay((uint32_t)delay);
 	}
+
+	frame->current_frame++;
 }
 
 #endif // __GF_IMGUI_UI_FRAME_INCLUDED_H__

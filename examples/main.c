@@ -323,13 +323,13 @@ int main(int argc, char *argv[])
 			if (menubar_visible) {
 				gf_menubar_id_begin(&ctx, 24.0f, "menubar");
 				{
-					gf_menu_begin(&ctx);
-					{
+					gf_menu_begin2(&ctx, "File");
+					{ /*
 						if (gf_menu_action(&ctx,
 								   "File"))
 							menu_file_visible =
 								!menu_file_visible;
-
+*/
 						if (menu_file_visible) {
 							gf_menudd_begin(&ctx);
 							{
@@ -604,6 +604,11 @@ int main(int argc, char *argv[])
 		gf_frame_end(&ctx);
 
 		gf_render_sdl(&ctx, renderer, texture, &sdl_vertices);
+
+		if (ctx.frame.current_frame == (60 * 60)) {
+			printf("%lu", ctx.frame.current_frame);
+			getchar();
+		}
 	}
 
 	// Limpieza
