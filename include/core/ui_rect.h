@@ -221,10 +221,12 @@ _gf_rect_limits(const struct ui_layout *restrict layout)
 {
 	const struct ui_layout_context *parent = _gf_parent_ctx(layout);
 
-	return (struct ui_rect){ .x = parent->cursor.x,
-				 .y = parent->cursor.y,
-				 .w = parent->bounds_w - parent->cursor.x,
-				 .h = parent->bounds_h - parent->cursor.y };
+	return (struct ui_rect){
+		.x = parent->cursor.x,
+		.y = parent->cursor.y,
+		.w = parent->bounds_w, // - parent->cursor.x,
+		.h = parent->bounds_h
+	}; // - parent->cursor.y };
 }
 
 #else

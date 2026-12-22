@@ -55,6 +55,7 @@ static inline int gf_menu_action(struct ui_context *ctx)
 	printf("Rect: x: %f, y: %f, w: %f, h: %f\n", rect.x, rect.y, rect.w,
 	       rect.h);
 
+	// getchar();
 	int m_ev = gf_mouse_event(rect, input);
 
 	return GF_MOUSE_EV_CLICK(m_ev) & GF_MOUSE_EV_HOVER(m_ev);
