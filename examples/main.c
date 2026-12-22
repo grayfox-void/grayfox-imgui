@@ -325,7 +325,7 @@ int main(int argc, char *argv[])
 				{
 					gf_menu_begin(&ctx, "File");
 					{
-						if (gf_menu_action2(&ctx))
+						if (gf_menu_action(&ctx))
 							menu_file_visible =
 								!menu_file_visible;
 
@@ -390,8 +390,7 @@ int main(int argc, char *argv[])
 
 					gf_menu_begin(&ctx, "Edit");
 					{
-						if (gf_menu_action(&ctx,
-								   "Edit"))
+						if (gf_menu_action(&ctx))
 							menu_edit_visible =
 								!menu_edit_visible;
 
@@ -456,8 +455,7 @@ int main(int argc, char *argv[])
 
 					gf_menu_begin(&ctx, "View");
 					{
-						if (gf_menu_action(&ctx,
-								   "View"))
+						if (gf_menu_action(&ctx))
 							menu_view_visible =
 								!menu_view_visible;
 
@@ -504,8 +502,7 @@ int main(int argc, char *argv[])
 
 					gf_menu_begin(&ctx, "Help");
 					{
-						if (gf_menu_action(&ctx,
-								   "Help"))
+						if (gf_menu_action(&ctx))
 							menu_about_visible =
 								!menu_about_visible;
 
