@@ -7,6 +7,8 @@
 #include "layout/ui_layout.h"
 #include "widgets/ui_dropdown.h"
 
+#include <stdio.h>
+
 static inline void gf_menu_begin2(struct ui_context *ctx, const char *label)
 {
 	struct ui_layout *layout = &ctx->layout;
@@ -58,6 +60,46 @@ static inline void gf_menu_end(struct ui_context *ctx)
 
 	gf_layout_pop_ctx(layout, &self);
 	gf_layout_move_cursor(layout, self.bounds_w, self.bounds_h);
+}
+
+static inline int gf_menu_action2(struct ui_context *ctx)
+{
+	struct ui_layout *layout = &ctx->layout;
+	struct ui_input *input = &ctx->input;
+
+	struct ui_rect rect = { 0 };
+
+	GF_RECT_ASSIGN(rect, _gf_rect_limits, layout);
+
+	printf("Rect: x: %f, y: %f, w: %f, h: %f\n", rect.x, rect.y, rect.w,
+	       rect.h);
+
+	int m_ev = gf_mouse_event(rect, input);
+
+	return GF_MOUSE_EV_CLICK(m_ev) & GF_MOUSE_EV_HOVER(m_ev);
+}
+
+static inline int gf_menu_color_action(struct ui_context *ctx)
+{
+	struct ui_vertex *ui = &ctx->ui;
+	struct ui_layout *layout = &ctx->layout;
+	struct ui_theme *theme = &ctx->theme;
+	struct ui_input *input = &ctx->input;
+
+	struct ui_rect rect = { 0 };
+
+	GF_RECT_ASSIGN(rect, _gf_rect_limits, layout);
+
+	printf("Rect: x: %f, y: %f, w: %f, h: %f\n", rect.x, rect.y, rect.w,
+	       rect.h);
+
+	int m_ev = gf_mouse_event(rect, input);
+
+	// gf_push_rect_geometry_xy(ui, layout, rect, item_color);
+	_gf_draw_rect_ev_hover_click(ui, layout, theme, input, rect,
+				     UI_RECT_DROPDOWNITEM);
+
+	return GF_MOUSE_EV_CLICK(m_ev) & GF_MOUSE_EV_HOVER(m_ev);
 }
 
 static inline int gf_menu_action(struct ui_context *ctx, const char *label)

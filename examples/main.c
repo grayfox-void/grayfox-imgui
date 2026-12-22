@@ -324,12 +324,11 @@ int main(int argc, char *argv[])
 				gf_menubar_id_begin(&ctx, 24.0f, "menubar");
 				{
 					gf_menu_begin2(&ctx, "File");
-					{ /*
-						if (gf_menu_action(&ctx,
-								   "File"))
+					{
+						if (gf_menu_action2(&ctx))
 							menu_file_visible =
 								!menu_file_visible;
-*/
+
 						if (menu_file_visible) {
 							gf_menudd_begin(&ctx);
 							{
