@@ -9,7 +9,7 @@
 
 #include <stdio.h>
 
-static inline void gf_menu_begin2(struct ui_context *ctx, const char *label)
+static inline void gf_menu_begin(struct ui_context *ctx, const char *label)
 {
 	struct ui_layout *layout = &ctx->layout;
 	struct ui_atlas *atlas = &ctx->atlas;
@@ -28,25 +28,6 @@ static inline void gf_menu_begin2(struct ui_context *ctx, const char *label)
 
 	// gf_rect_limits(theme, layout, UI_RECT_MENU, &rect);
 	ui_text(ctx, label, UI_FONT_STYLE_REGULAR, text_x, text_y, 0xFFFFFFFF);
-
-	gf_layout_push(layout, rect, UI_DIRECTION_HORIZONTAL);
-
-	printf("Creating menu in z index: %d\n", layout->z_index);
-}
-
-static inline void gf_menu_begin(struct ui_context *ctx)
-{
-	struct ui_vertex *ui = &ctx->ui;
-	struct ui_layout *layout = &ctx->layout;
-	struct ui_theme *theme = &ctx->theme;
-
-	struct ui_layout_context *parent = _gf_parent_ctx(layout);
-	struct ui_rect rect = { .x = parent->cursor.x,
-				.y = parent->cursor.y,
-				.w = 0.0,
-				.h = parent->bounds_h };
-
-	// gf_rect_limits(theme, layout, UI_RECT_MENU, &rect);
 
 	gf_layout_push(layout, rect, UI_DIRECTION_HORIZONTAL);
 

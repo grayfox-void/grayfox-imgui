@@ -323,7 +323,7 @@ int main(int argc, char *argv[])
 			if (menubar_visible) {
 				gf_menubar_id_begin(&ctx, 24.0f, "menubar");
 				{
-					gf_menu_begin2(&ctx, "File");
+					gf_menu_begin(&ctx, "File");
 					{
 						if (gf_menu_action2(&ctx))
 							menu_file_visible =
@@ -388,7 +388,7 @@ int main(int argc, char *argv[])
 					}
 					gf_menu_end(&ctx);
 
-					gf_menu_begin(&ctx);
+					gf_menu_begin(&ctx, "Edit");
 					{
 						if (gf_menu_action(&ctx,
 								   "Edit"))
@@ -454,7 +454,7 @@ int main(int argc, char *argv[])
 					}
 					gf_menu_end(&ctx);
 
-					gf_menu_begin(&ctx);
+					gf_menu_begin(&ctx, "View");
 					{
 						if (gf_menu_action(&ctx,
 								   "View"))
@@ -502,7 +502,7 @@ int main(int argc, char *argv[])
 					}
 					gf_menu_end(&ctx);
 
-					gf_menu_begin(&ctx);
+					gf_menu_begin(&ctx, "Help");
 					{
 						if (gf_menu_action(&ctx,
 								   "Help"))
