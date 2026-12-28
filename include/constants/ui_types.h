@@ -223,9 +223,13 @@ struct ui_frame {
 	uint64_t frequency;
 	uint64_t current_frame;
 	uint64_t ticks_per_frame;
+	uint64_t idle_threshold_ticks;
 	uint64_t begin_frame_time;
 	uint64_t prev_frame_time;
 	uint64_t end_frame_time;
+	double inv_frequency;
+	double inv_frequency_ms;
+	float nominal_dt;
 	float target_fps;
 	float current_fps;
 	float delta_time;

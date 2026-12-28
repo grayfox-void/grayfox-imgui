@@ -4,6 +4,7 @@ gfimgui_sources = files(
   'font/ui_font.c',
   'gui/ui_main.c',
   'third_party/sbl_impl.c',
+  'widgets/ui_frame.c',
   'widgets/ui_icon.c'
 )
 

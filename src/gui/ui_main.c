@@ -2,6 +2,7 @@
 
 #include "constants/ui_constants.h"
 #include "constants/ui_types.h"
+#include "widgets/ui_frame.h"
 
 #include <string.h>
 
@@ -13,7 +14,8 @@ void gf_init_imgui(struct ui_context *ctx, int viewport_w, int viewport_h)
 
 	ctx->layout.max_width = viewport_w;
 	ctx->layout.max_height = viewport_h;
-	ctx->frame.target_fps = TARGET_FPS;
+
+	gf_frame_init(ctx);
 
 	for (int i = 0, j = 0; i < MAX_VERTEX; i += 6, j += 4) {
 		rect_indices[i] = j;

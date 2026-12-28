@@ -43,7 +43,9 @@ static inline __attribute__((always_inline)) int int_eval(int a, int b,
 #define WIDGETS_MASK MAX_WIDGETS / 32
 #define Z_WIDGET 3
 
-#define TARGET_FPS 60.0f
+#ifndef UI_TARGET_FPS
+#define UI_TARGET_FPS 60.0f
+#endif
 
 #define UI_MENUBAR_HEIGHT 24.0f
 #define UI_TOOLBAR_HEIGHT 40.0f

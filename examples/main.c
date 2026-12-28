@@ -321,7 +321,7 @@ int main(int argc, char *argv[])
 		gf_ui_begin(&ctx, viewport_w, viewport_h);
 		{
 			if (menubar_visible) {
-				gf_menubar_id_begin(&ctx, 24.0f, "menubar");
+				gf_menubar_begin(&ctx, 24.0f, "menubar");
 				{
 					gf_menu_begin(&ctx, "File");
 					{
@@ -339,7 +339,9 @@ int main(int argc, char *argv[])
 									    "New...",
 									    "Ctrl+N")) {
 									menuitem_new_visible =
-										!menuitem_new_visible;
+										1;
+									menu_file_visible =
+										0;
 								}
 
 								if (gf_menuitem_action(
@@ -349,7 +351,7 @@ int main(int argc, char *argv[])
 									    "Open...",
 									    "Ctrl+O")) {
 									menuitem_open_visible =
-										!menuitem_open_visible;
+										1;
 								}
 
 								gf_menuitem_separator(
@@ -527,7 +529,9 @@ int main(int argc, char *argv[])
 									    "About",
 									    "")) {
 									menuitem_about_visible =
-										!menuitem_about_visible;
+										1;
+									menu_about_visible =
+										0;
 								}
 							}
 							gf_menudd_end(&ctx);
@@ -536,7 +540,7 @@ int main(int argc, char *argv[])
 					gf_menu_end(&ctx);
 				}
 			}
-			gf_menubar_id_end(&ctx);
+			gf_menubar_end(&ctx);
 
 			gf_toolbar_id_begin(&ctx, UI_TOOLBAR_HEIGHT,
 					    GF_ID("toolbar"));
@@ -581,17 +585,14 @@ int main(int argc, char *argv[])
 			gf_panel_v_end(&ctx);
 
 			if (menuitem_new_visible) {
-				menu_file_visible = 0;
 				create_new_document(&ctx);
 			}
 
 			if (menuitem_open_visible) {
-				menu_file_visible = 0;
 				open_document(&ctx);
 			}
 
 			if (menuitem_about_visible) {
-				menu_about_visible = 0;
 				about(&ctx);
 			}
 		}
@@ -600,11 +601,6 @@ int main(int argc, char *argv[])
 		gf_frame_end(&ctx);
 
 		gf_render_sdl(&ctx, renderer, texture, &sdl_vertices);
-
-		if (ctx.frame.current_frame == (60 * 60)) {
-			printf("%lu", ctx.frame.current_frame);
-			getchar();
-		}
 	}
 
 	// Limpieza
